@@ -40,6 +40,15 @@
     <!-- 1. Opening -->
     <header class="hero" id="top">
       <div class="hero__sky" aria-hidden="true"></div>
+      <div class="hero__aurora" aria-hidden="true"></div>
+      <div class="hero__snow" id="hero-snow" aria-hidden="true"></div>
+      <div class="hero__grain" aria-hidden="true"></div>
+      <div class="hero__frame" aria-hidden="true">
+        <span class="hero__corner hero__corner--tl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 12V0h12"/><circle cx="3.5" cy="3.5" r="1.2"/></svg></span>
+        <span class="hero__corner hero__corner--tr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 12V0h12"/><circle cx="3.5" cy="3.5" r="1.2"/></svg></span>
+        <span class="hero__corner hero__corner--bl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 12V0h12"/><circle cx="3.5" cy="3.5" r="1.2"/></svg></span>
+        <span class="hero__corner hero__corner--br"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 12V0h12"/><circle cx="3.5" cy="3.5" r="1.2"/></svg></span>
+      </div>
 
       <svg class="star" viewBox="0 0 200 260" aria-hidden="true" focusable="false">
         <defs>
@@ -80,9 +89,9 @@
     </header>
 
     <!-- 2. Welcome message -->
-    <section class="welcome" aria-labelledby="welcome-title">
+    <section class="welcome has-divider" aria-labelledby="welcome-title">
       <div class="wrap">
-        <h2 id="welcome-title" class="section-title">Selamat datang</h2>
+        <h2 id="welcome-title" class="section-title section-title--spark">Selamat datang</h2>
         <div class="welcome__body">
           <p class="welcome__lead">
             Untuk kamu yang baru bergabung di Campus Connection Cell BUMI: kami senang sekali kamu ada di sini.
@@ -98,7 +107,7 @@
     </section>
 
     <!-- 3. Event details -->
-    <section class="details" aria-labelledby="details-title">
+    <section class="details has-divider" aria-labelledby="details-title">
       <div class="wrap">
         <h2 id="details-title" class="section-title">Waktu dan tempat</h2>
 
@@ -140,9 +149,9 @@
     </section>
 
     <!-- 3b. Yang perlu dibawa -->
-    <section class="prep" aria-labelledby="prep-title">
+    <section class="prep has-divider" aria-labelledby="prep-title">
       <div class="wrap">
-        <h2 id="prep-title" class="section-title">Yang perlu dibawa</h2>
+        <h2 id="prep-title" class="section-title section-title--spark">Yang perlu dibawa</h2>
 
         <div class="prep__grid">
           <div class="prep__item">
@@ -172,7 +181,7 @@
     </section>
 
     <!-- 4. Our community -->
-    <section class="community" aria-labelledby="community-title">
+    <section class="community has-divider" aria-labelledby="community-title">
       <div class="wrap">
         <h2 id="community-title" class="section-title">Siapa kami</h2>
 
@@ -209,9 +218,9 @@
     </section>
 
     <!-- 5. RSVP -->
-    <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title" tabindex="-1">
+    <section class="rsvp has-divider" id="rsvp" aria-labelledby="rsvp-title" tabindex="-1">
       <div class="wrap wrap--narrow">
-        <h2 id="rsvp-title" class="section-title">Konfirmasi kehadiran</h2>
+        <h2 id="rsvp-title" class="section-title section-title--spark">Konfirmasi kehadiran</h2>
         <p class="rsvp__intro">Cukup satu menit. Jawabanmu membantu kami menyiapkan tempat dan makanan. <span data-config="deadlineShort"></span></p>
 
         <form class="form" id="rsvp-form" novalidate>
@@ -308,7 +317,7 @@
   </main>
 
   <!-- 6. Footer -->
-  <footer class="footer">
+  <footer class="footer has-divider">
     <div class="wrap wrap--narrow">
       <p class="footer__closing">
         Selamat Natal. Kiranya terang yang lahir di Betlehem menemani setiap langkahmu, di kampus dan di mana pun kamu berada.

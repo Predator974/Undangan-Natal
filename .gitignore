@@ -8,3 +8,6 @@ desktop.ini
 
 # Vercel CLI
 .vercel/
+
+# Superdesign (konteks desain lokal)
+.superdesign/

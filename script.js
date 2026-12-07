@@ -62,6 +62,7 @@ const CONFIG = {
   const dateLong = fmt({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const dateShort = fmt({ weekday: "long", day: "numeric", month: "long" });
   const timeFmt = fmt({ hour: "2-digit", minute: "2-digit", hour12: false });
+  const motionOK = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
 
   /* ---------- Isi data dari CONFIG ---------- */
   function fillConfig() {
@@ -120,6 +121,17 @@ const CONFIG = {
     $$("[data-unit]", box).forEach((el) => (nums[el.dataset.unit] = el));
     const pad = (n) => String(n).padStart(2, "0");
     let timer;
+    let first = true;
+
+    // angka yang berubah turun lembut ke tempatnya
+    function setNum(el, value) {
+      if (el.textContent === value) return;
+      el.textContent = value;
+      if (!motionOK || first) return;
+      el.classList.remove("tick");
+      void el.offsetWidth;
+      el.classList.add("tick");
+    }
 
     function tick() {
       const now = Date.now();
@@ -141,14 +153,15 @@ const CONFIG = {
       const m = Math.floor((s % 3600) / 60);
       const sec = s % 60;
 
-      nums.days.textContent = d;
-      nums.hours.textContent = pad(h);
-      nums.minutes.textContent = pad(m);
-      nums.seconds.textContent = pad(sec);
+      setNum(nums.days, String(d));
+      setNum(nums.hours, pad(h));
+      setNum(nums.minutes, pad(m));
+      setNum(nums.seconds, pad(sec));
       box.setAttribute("aria-label", `${d} hari ${h} jam ${m} menit lagi menuju hari acara`);
     }
 
     tick();
+    first = false;
     timer = setInterval(tick, 1000);
   }
 
@@ -356,7 +369,10 @@ const CONFIG = {
       $("#thanks-calendar").hidden = !hadir;
       editBtn.hidden = isClosed();
       showOnly(thanks);
-      if (fresh) thanks.focus();
+      if (fresh) {
+        thanks.focus();
+        setTimeout(() => burstConfetti($(".thanks__star")), 60);
+      }
     }
 
     function prefill(data) {
@@ -459,8 +475,82 @@ const CONFIG = {
     else if (isClosed()) showOnly(closedBox);
   }
 
+  /* ---------- Gerak halus (hanya bila pengguna tidak membatasi animasi) ---------- */
+  function initMotion() {
+    if (!motionOK) return;
+    document.documentElement.classList.add("motion");
+
+    // Butiran emas melayang di hero
+    const hero = $(".hero");
+    const snow = $("#hero-snow");
+    const count = window.innerWidth < 640 ? 16 : 26;
+    for (let i = 0; i < count; i++) {
+      const f = document.createElement("span");
+      const size = 1 + Math.random() * 2.2;
+      f.className = "flake";
+      f.style.cssText =
+        `left:${Math.random() * 100}%;width:${size}px;height:${size}px;` +
+        `animation-duration:${10 + Math.random() * 10}s;animation-delay:${-Math.random() * 20}s;` +
+        `--drift:${Math.round(Math.random() * 50 - 25)}px;--o:${(0.35 + Math.random() * 0.45).toFixed(2)};` +
+        (Math.random() < 0.3 ? "background:var(--ivory);" : "");
+      snow.append(f);
+    }
+
+    if (!("IntersectionObserver" in window)) return;
+
+    // Hentikan animasi hero saat sudah tidak terlihat (hemat baterai)
+    new IntersectionObserver(([entry]) => {
+      hero.classList.toggle("is-offscreen", !entry.isIntersecting);
+    }).observe(hero);
+
+    // Isi tiap bagian muncul lembut sekali saat masuk layar
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+
+    $$("main > section .wrap, .footer .wrap").forEach((wrap) => {
+      Array.from(wrap.children)
+        .filter((el) => !el.matches("#thanks, #rsvp-closed, .hp"))
+        .forEach((el, i) => {
+          el.classList.add("reveal");
+          el.style.transitionDelay = `${Math.min(i, 4) * 90}ms`;
+          io.observe(el);
+        });
+    });
+  }
+
+  // Konfeti bintang emas kecil, sekali, dari bintang di pesan terima kasih
+  function burstConfetti(origin) {
+    if (!motionOK || !origin || !Element.prototype.animate) return;
+    const r = origin.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    for (let i = 0; i < 18; i++) {
+      const c = document.createElement("span");
+      c.className = "confetti" + (i % 3 === 0 ? " confetti--soft" : "");
+      c.style.left = `${cx}px`;
+      c.style.top = `${cy}px`;
+      document.body.append(c);
+      const angle = (Math.PI * 2 * i) / 18 + Math.random() * 0.4;
+      const dist = 60 + Math.random() * 90;
+      const scale = 0.6 + Math.random() * 0.8;
+      c.animate(
+        [
+          { transform: `translate(0, 0) scale(${scale}) rotate(0deg)`, opacity: 1 },
+          { transform: `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist + 40}px) scale(${scale}) rotate(${Math.random() * 270}deg)`, opacity: 0 },
+        ],
+        { duration: 1100 + Math.random() * 500, easing: "cubic-bezier(.15, .7, .3, 1)", fill: "forwards" }
+      ).onfinish = () => c.remove();
+    }
+  }
+
   /* ---------- Mulai ---------- */
   fillConfig();
+  initMotion();
   startCountdown();
   initRsvp();
   $$('[data-action="add-calendar"]').forEach((b) => b.addEventListener("click", downloadIcs));
