@@ -191,7 +191,7 @@ const CONFIG = {
     return out.join("\r\n ");
   }
 
-  function downloadIcs() {
+  function eventText() {
     const location = [CONFIG.venueName, CONFIG.venueAddress].filter(Boolean).join(", ");
     const stores = CONFIG.giftStores.map((s) => s.name).join(", ");
     const description = [
@@ -202,6 +202,33 @@ const CONFIG = {
       CONFIG.mapsUrl ? `Lokasi: ${CONFIG.mapsUrl}` : "",
       `Info: ${CONFIG.contactName}, wa.me/${CONFIG.contactWhatsApp}`,
     ].filter(Boolean).join("\n");
+    return { location, description };
+  }
+
+  // iPhone, iPad, dan Mac langsung membuka file .ics di aplikasi Kalender.
+  // Android dan Windows hanya mengunduhnya, jadi di sana kita buka Google Calendar.
+  const isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+
+  function addToCalendar() {
+    if (isApple) downloadIcs();
+    else openGoogleCalendar();
+  }
+
+  function openGoogleCalendar() {
+    const { location, description } = eventText();
+    const params = new URLSearchParams({
+      action: "TEMPLATE",
+      text: CONFIG.eventTitle,
+      dates: `${icsDate(start)}/${icsDate(end)}`,
+      ctz: CONFIG.timeZone,
+      location,
+      details: description,
+    });
+    window.open(`https://calendar.google.com/calendar/render?${params}`, "_blank", "noopener");
+  }
+
+  function downloadIcs() {
+    const { location, description } = eventText();
 
     const lines = [
       "BEGIN:VCALENDAR",
@@ -553,5 +580,5 @@ const CONFIG = {
   initMotion();
   startCountdown();
   initRsvp();
-  $$('[data-action="add-calendar"]').forEach((b) => b.addEventListener("click", downloadIcs));
+  $$('[data-action="add-calendar"]').forEach((b) => b.addEventListener("click", addToCalendar));
 })();
