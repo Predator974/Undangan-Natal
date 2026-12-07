@@ -22,10 +22,15 @@ Setelah `rsvpDeadline` lewat, form tertutup otomatis dan tamu diarahkan ke Whats
 ## 2. Siapkan Google Sheet
 
 1. Buat Google Sheet baru, misalnya **RSVP Natal CCC BUMI**.
-2. Klik **Ekstensi → Apps Script**.
-3. Hapus isi `Code.gs`, tempel seluruh isi `apps-script.gs`, lalu simpan.
+2. Salin ID Sheet dari URL-nya: `https://docs.google.com/spreadsheets/d/<ID>/edit`.
+3. Buka proyek Apps Script (dari [script.google.com](https://script.google.com), atau dari Sheet
+   lewat **Ekstensi → Apps Script**).
+4. Hapus isi `Code.gs`, tempel seluruh isi `apps-script.gs`, lalu isi
+   `const SPREADSHEET_ID = '<ID>';` di bagian atas. Simpan.
 
-Tab `RSVP` beserta judul kolomnya dibuat otomatis saat kiriman pertama masuk.
+`SPREADSHEET_ID` wajib diisi jika proyek Apps Script dibuat langsung di script.google.com.
+Tanpa itu skrip tidak tahu Sheet mana yang dipakai, dan setiap kiriman gagal dengan pesan
+"Gagal menyimpan data". Tab `RSVP` beserta judul kolomnya dibuat otomatis.
 
 ## 3. Deploy sebagai web app
 
@@ -36,7 +41,9 @@ Tab `RSVP` beserta judul kolomnya dibuat otomatis saat kiriman pertama masuk.
 5. Salin **URL aplikasi web** yang berakhiran `/exec`.
 6. Tempel ke `CONFIG.appsScriptUrl` di `script.js`.
 
-Cek cepat: buka URL `/exec` di browser. Jika muncul `{"ok":true,...}`, endpoint sudah aktif.
+Cek cepat: buka URL `/exec` di browser. Jika muncul `{"ok":true,...,"sheet":"RSVP"}`, endpoint
+aktif dan Sheet bisa ditulisi. Jika muncul `{"ok":false,"error":...}`, pesan error-nya
+menjelaskan masalahnya (biasanya `SPREADSHEET_ID` belum diisi atau salah).
 
 **Konfirmasi ganda.** Website mengingat kiriman di HP tamu, jadi saat link dibuka lagi tamu
 melihat konfirmasinya, bukan form kosong. Jika tamu memakai tombol *Ubah konfirmasi*, baris

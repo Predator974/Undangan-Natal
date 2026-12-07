@@ -1,11 +1,16 @@
 /**
  * RSVP Natal Campus Connection Cell BUMI → Google Sheets
  *
- * Pasang dari Google Sheet: Ekstensi → Apps Script, tempel seluruh file ini,
- * lalu Deploy → Deployment baru → Aplikasi web (Jalankan sebagai: Saya, Akses: Siapa saja).
+ * 1. Isi SPREADSHEET_ID di bawah dengan ID Google Sheet tujuan.
+ *    ID ada di URL Sheet: https://docs.google.com/spreadsheets/d/<ID_INI>/edit
+ *    (Boleh dikosongkan HANYA jika skrip dibuat dari dalam Sheet: Ekstensi → Apps Script.)
+ * 2. Deploy → Deployment baru → Aplikasi web (Jalankan sebagai: Saya, Akses: Siapa saja).
+ *    Saat memperbarui kode: Deploy → Kelola deployment → Edit → Versi: Baru (URL tetap sama).
+ * 3. Buka URL /exec di browser. Harus muncul {"ok":true,...,"sheet":"RSVP"}.
  * Langkah lengkap ada di README.md.
  */
 
+const SPREADSHEET_ID = '';
 const SHEET_NAME = 'RSVP';
 // Kolom "Kiriman ulang" berisi Ya jika tamu mengubah konfirmasi dari perangkat yang sama.
 // Untuk nomor WhatsApp yang sama, pakai baris dengan Timestamp terbaru.
@@ -54,13 +59,23 @@ function doPost(e) {
   }
 }
 
-// Buka URL web app di browser untuk memastikan deploy berhasil.
+// Buka URL web app di browser untuk memastikan deploy berhasil DAN Sheet bisa diakses.
 function doGet() {
-  return json_({ ok: true, message: 'Endpoint RSVP aktif' });
+  try {
+    const sheet = getSheet_();
+    return json_({ ok: true, message: 'Endpoint RSVP aktif', sheet: sheet.getName() });
+  } catch (err) {
+    return json_({ ok: false, error: String(err && err.message || err) });
+  }
 }
 
 function getSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SPREADSHEET_ID
+    ? SpreadsheetApp.openById(SPREADSHEET_ID)
+    : SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) {
+    throw new Error('Sheet tidak ditemukan. Isi SPREADSHEET_ID di bagian atas skrip.');
+  }
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
