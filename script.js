@@ -27,6 +27,9 @@ const CONFIG = {
   // Info tambahan satu baris (dress code, dll.). Kosongkan ("") untuk menyembunyikan.
   extraInfo: "",
 
+  // Kisaran harga kado. Kosongkan ("") untuk menyembunyikan.
+  giftBudget: "Rp15.000–Rp25.000",
+
   // Toko yang direkomendasikan untuk membeli kado
   giftStores: [
     { name: "MR DIY", url: "https://maps.app.goo.gl/6jYwTzvbvYmQFNY56" },
@@ -72,6 +75,8 @@ const CONFIG = {
       venueName: CONFIG.venueName,
       venueAddress: CONFIG.venueAddress,
       extraInfo: CONFIG.extraInfo,
+      // ⁠ menahan rentang harga di satu baris (tidak terpotong setelah tanda –).
+      giftBudget: CONFIG.giftBudget ? `Kisaran harga kado ${CONFIG.giftBudget.replace(/–/g, "–⁠")}.` : "",
       contactName: CONFIG.contactName,
       deadline: CONFIG.rsvpDeadline ? `Konfirmasi kehadiranmu paling lambat ${dateShort.format(deadline)}.` : "",
       deadlineShort: CONFIG.rsvpDeadline ? `Paling lambat ${dateShort.format(deadline)}.` : "",
@@ -196,8 +201,8 @@ const CONFIG = {
     const stores = CONFIG.giftStores.map((s) => s.name).join(", ");
     const description = [
       "Perayaan Natal Campus Connection Cell BUMI.",
-      "Bawa nasi dan alat makan sendiri. Ada hadiah untuk alat makan terbaik.",
-      `Bawa kado (rekomendasi toko: ${stores}). Simpan struknya, biaya kado diganti saat acara.`,
+      "Bawa nasi dan alat makan sendiri.",
+      `Bawa kado${CONFIG.giftBudget ? ` seharga ${CONFIG.giftBudget}` : ""} (rekomendasi toko: ${stores}). Simpan struknya, biaya kado diganti saat acara.`,
       CONFIG.extraInfo,
       CONFIG.mapsUrl ? `Lokasi: ${CONFIG.mapsUrl}` : "",
       `Info: ${CONFIG.contactName}, wa.me/${CONFIG.contactWhatsApp}`,

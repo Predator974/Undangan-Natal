@@ -14,7 +14,7 @@ assets/           favicon, logo, gambar pratinjau link
 
 Semua data acara ada di objek `CONFIG` di bagian paling atas `script.js`:
 tanggal dan jam, batas konfirmasi (`rsvpDeadline`), lokasi, link Google Maps,
-toko rekomendasi kado, serta kontak Admin. Nomor WhatsApp ditulis format
+kisaran harga kado (`giftBudget`), toko rekomendasi kado, serta kontak Admin. Nomor WhatsApp ditulis format
 internasional tanpa `+`, misalnya `6289526266738`. `appsScriptUrl` diisi di langkah 3.
 
 Setelah `rsvpDeadline` lewat, form tertutup otomatis dan tamu diarahkan ke WhatsApp Admin.
