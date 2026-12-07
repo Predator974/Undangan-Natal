@@ -1,0 +1,10 @@
+# Pengaturan pratinjau lokal Claude
+.claude/
+
+# File sistem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Vercel CLI
+.vercel/

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Campus Connection Cell BUMI Christmas Celebration</title>
+  <meta name="description" content="Undangan perayaan Natal Campus Connection Cell BUMI. Datang, rayakan, dan kenali teman-teman baru. Konfirmasi kehadiranmu di sini.">
+  <meta name="theme-color" content="#08170F">
+
+  <!-- Open Graph: ganti URL di bawah dengan domain Vercel kamu (harus URL lengkap agar pratinjau WhatsApp muncul) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Campus Connection Cell BUMI">
+  <meta property="og:title" content="Campus Connection Cell BUMI Christmas Celebration">
+  <meta property="og:description" content="Kamu diundang merayakan Natal bersama kami. Konfirmasi kehadiranmu di sini.">
+  <meta property="og:url" content="https://GANTI-DOMAIN.vercel.app/">
+  <meta property="og:image" content="https://GANTI-DOMAIN.vercel.app/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bintang emas di atas latar hijau gelap dengan tulisan Christmas Celebration">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Campus Connection Cell BUMI Christmas Celebration">
+  <meta name="twitter:description" content="Kamu diundang merayakan Natal bersama kami. Konfirmasi kehadiranmu di sini.">
+  <meta name="twitter:image" content="https://GANTI-DOMAIN.vercel.app/assets/og-image.jpg">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke isi</a>
+
+  <main id="main">
+    <!-- 1. Opening -->
+    <header class="hero" id="top">
+      <div class="hero__sky" aria-hidden="true"></div>
+
+      <svg class="star" viewBox="0 0 200 260" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="starGlow" cx="50%" cy="42%" r="50%">
+            <stop offset="0%" stop-color="#E3C77E" stop-opacity=".55"/>
+            <stop offset="45%" stop-color="#C9A24B" stop-opacity=".12"/>
+            <stop offset="100%" stop-color="#C9A24B" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle class="star__glow" cx="100" cy="110" r="96" fill="url(#starGlow)"/>
+        <circle class="star__line star__halo" cx="100" cy="110" r="58" pathLength="1"/>
+        <path class="star__line star__minor" pathLength="1"
+              d="M68 78 L100 102 L132 78 L108 110 L132 142 L100 118 L68 142 L92 110 Z"/>
+        <path class="star__line star__major" pathLength="1"
+              d="M100 10 L109 101 L170 110 L109 119 L100 250 L91 119 L30 110 L91 101 Z"/>
+      </svg>
+
+      <div class="hero__content">
+        <h1 class="hero__title" lang="en">
+          <span class="hero__title-top">Campus Connection Cell BUMI</span>
+          <span class="hero__title-main">Christmas Celebration</span>
+        </h1>
+
+        <p class="hero__lead">
+          Makan siang bareng, teman-teman baru, dan kabar sukacita Natal yang layak dirayakan bersama. Kami ingin kamu ada di sana.
+        </p>
+
+        <div class="countdown" id="countdown" role="timer" aria-live="off" aria-label="Hitung mundur menuju hari acara">
+          <div class="countdown__unit"><span class="countdown__num" data-unit="days">--</span><span class="countdown__label">hari</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-unit="hours">--</span><span class="countdown__label">jam</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-unit="minutes">--</span><span class="countdown__label">menit</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-unit="seconds">--</span><span class="countdown__label">detik</span></div>
+        </div>
+        <p class="countdown__done" id="countdown-done" hidden></p>
+
+        <a class="btn btn--gold" href="#rsvp">Konfirmasi kehadiran</a>
+      </div>
+    </header>
+
+    <!-- 2. Welcome message -->
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="wrap">
+        <h2 id="welcome-title" class="section-title">Selamat datang</h2>
+        <div class="welcome__body">
+          <p class="welcome__lead">
+            Untuk kamu yang baru bergabung di Campus Connection Cell BUMI: kami senang sekali kamu ada di sini.
+          </p>
+          <p>
+            Natal adalah kabar bahwa Allah datang mendekat kepada kita. Kami ingin merayakannya bersamamu,
+            dari kampus mana pun, sudah lama ikut atau baru pertama kali datang.
+            Tidak perlu kenal siapa-siapa dulu. Datang saja, nanti kita saling kenal.
+          </p>
+          <p class="welcome__sign">Tim Campus Connection Cell BUMI</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Event details -->
+    <section class="details" aria-labelledby="details-title">
+      <div class="wrap">
+        <h2 id="details-title" class="section-title">Waktu dan tempat</h2>
+
+        <dl class="details__list">
+          <div class="details__row">
+            <dt>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+              Tanggal
+            </dt>
+            <dd data-config="date">Memuat tanggal…</dd>
+          </div>
+          <div class="details__row">
+            <dt>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              Waktu
+            </dt>
+            <dd data-config="time">Memuat waktu…</dd>
+          </div>
+          <div class="details__row">
+            <dt>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>
+              Lokasi
+            </dt>
+            <dd>
+              <span class="details__venue" data-config="venueName">Memuat lokasi…</span>
+              <span class="details__address" data-config="venueAddress"></span>
+            </dd>
+          </div>
+        </dl>
+
+        <p class="details__extra" data-config="extraInfo" hidden></p>
+        <p class="details__deadline" data-config="deadline" hidden></p>
+
+        <div class="details__actions">
+          <button type="button" class="btn btn--gold" data-action="add-calendar">Tambah ke kalender</button>
+          <a class="btn btn--ghost" data-config-href="mapsUrl" href="#" target="_blank" rel="noopener">Buka di Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3b. Yang perlu dibawa -->
+    <section class="prep" aria-labelledby="prep-title">
+      <div class="wrap">
+        <h2 id="prep-title" class="section-title">Yang perlu dibawa</h2>
+
+        <div class="prep__grid">
+          <div class="prep__item">
+            <svg class="prep__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M6 24h36a18 14 0 0 1-36 0z"/><path d="M14 32.5l-2 5.5h24l-2-5.5"/>
+              <path d="M30 6l-6 15M37 8l-9 13"/>
+            </svg>
+            <h3>Nasi dan alat makan</h3>
+            <p>Bawa nasi dan alat makan sendiri, ya.</p>
+            <p class="prep__highlight">Ada hadiah untuk alat makan terbaik.</p>
+          </div>
+
+          <div class="prep__item">
+            <svg class="prep__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="7" y="18" width="34" height="8" rx="1"/><path d="M10 26v16h28V26M24 18v24"/>
+              <path d="M24 18c-3-6-12-8-12-3s9 3 12 3c3 0 12 2 12-3s-9-3-12 3z"/>
+            </svg>
+            <h3>Kado</h3>
+            <p>Siapkan kado untuk dibawa ke acara. Kalau belum tahu mau beli di mana, coba toko-toko ini:</p>
+            <ul class="stores" id="gift-stores"></ul>
+            <p class="prep__note">
+              Simpan struk belanjamu. Biaya kado akan diganti pada hari acara, jadi struk perlu kamu tunjukkan saat itu.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Our community -->
+    <section class="community" aria-labelledby="community-title">
+      <div class="wrap">
+        <h2 id="community-title" class="section-title">Siapa kami</h2>
+
+        <article class="org">
+          <div class="org__logo">
+            <img src="assets/logo-gkpb.png" width="240" height="240" loading="lazy" decoding="async"
+                 alt="Logo GKPB Fajar Pengharapan">
+          </div>
+          <div class="org__text">
+            <h3>GKPB Fajar Pengharapan</h3>
+            <p>
+              GKPB Fajar Pengharapan adalah jemaat Gereja Kristen Perjanjian Baru di Bandung yang rindu menjadi rumah
+              bagi siapa saja: keluarga, pekerja, juga mahasiswa yang sedang jauh dari rumah. Di sini kami belajar
+              mengenal Kristus dan saling menopang dalam keseharian.
+            </p>
+          </div>
+        </article>
+
+        <article class="org org--flip">
+          <div class="org__logo">
+            <img src="assets/logo-campus-connection.png" width="240" height="240" loading="lazy" decoding="async"
+                 alt="Logo Campus Connection">
+          </div>
+          <div class="org__text">
+            <h3>Campus Connection</h3>
+            <p>
+              Campus Connection adalah pelayanan mahasiswa GKPB Fajar Pengharapan. Lewat cell group kecil di sekitar
+              kampus, kami bertemu tiap minggu untuk berbagi cerita, membaca Alkitab, dan berdoa bersama, supaya
+              tidak ada mahasiswa yang menjalani masa kuliah sendirian.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. RSVP -->
+    <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title" tabindex="-1">
+      <div class="wrap wrap--narrow">
+        <h2 id="rsvp-title" class="section-title">Konfirmasi kehadiran</h2>
+        <p class="rsvp__intro">Cukup satu menit. Jawabanmu membantu kami menyiapkan tempat dan makanan. <span data-config="deadlineShort"></span></p>
+
+        <form class="form" id="rsvp-form" novalidate>
+          <div class="field">
+            <label for="f-name">Nama</label>
+            <input id="f-name" name="nama" type="text" autocomplete="name" maxlength="80" required
+                   aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-wa">Nomor WhatsApp</label>
+            <input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"
+                   placeholder="0812 3456 7890" required aria-describedby="f-wa-hint f-wa-err">
+            <p class="field__hint" id="f-wa-hint">Diawali 08, 62, atau +62. Hanya dipakai untuk info acara.</p>
+            <p class="field__error" id="f-wa-err" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="field choice" role="radiogroup" aria-required="true" aria-describedby="f-status-err">
+            <legend>Apakah kamu bisa hadir?</legend>
+            <div class="choice__options">
+              <label class="choice__item"><input type="radio" name="status" value="Hadir" required><span>Hadir</span></label>
+              <label class="choice__item"><input type="radio" name="status" value="Tidak hadir"><span>Tidak hadir</span></label>
+            </div>
+            <p class="field__error" id="f-status-err" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="field" id="group-count" hidden>
+            <label for="f-count">Jumlah orang yang hadir</label>
+            <input id="f-count" name="jumlah" type="number" inputmode="numeric" min="1" max="10" step="1" value="1"
+                   aria-describedby="f-count-hint f-count-err" disabled>
+            <p class="field__hint" id="f-count-hint">Termasuk kamu. Maksimal 10 orang.</p>
+            <p class="field__error" id="f-count-err" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="field choice">
+            <legend>Alergi makanan</legend>
+            <div class="choice__options">
+              <label class="choice__item"><input type="radio" name="alergi" value="Tidak ada" checked><span>Tidak ada</span></label>
+              <label class="choice__item"><input type="radio" name="alergi" value="Ada"><span>Ada</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" id="group-allergy" hidden>
+            <label for="f-allergy">Alergi apa saja?</label>
+            <textarea id="f-allergy" name="alergiDetail" rows="2" maxlength="200"
+                      placeholder="Misalnya: kacang, udang, susu sapi" aria-describedby="f-allergy-err" disabled></textarea>
+            <p class="field__error" id="f-allergy-err" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-note">Catatan <span class="field__optional">(opsional)</span></label>
+            <textarea id="f-note" name="catatan" rows="3" maxlength="300"
+                      placeholder="Pesan, pertanyaan, atau doa yang ingin kamu titipkan"></textarea>
+          </div>
+
+          <!-- Honeypot: dibiarkan kosong oleh manusia, sering diisi bot -->
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">Jangan isi kolom ini</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form__alert" id="form-alert" role="alert" hidden></div>
+
+          <button class="btn btn--gold btn--block" type="submit" id="submit-btn">Kirim konfirmasi</button>
+        </form>
+
+        <div class="thanks" id="thanks" tabindex="-1" hidden>
+          <svg class="thanks__star" viewBox="0 0 200 260" aria-hidden="true">
+            <path d="M100 10 L109 101 L170 110 L109 119 L100 250 L91 119 L30 110 L91 101 Z"/>
+          </svg>
+          <h3 class="thanks__title" id="thanks-title"></h3>
+          <p class="thanks__text" id="thanks-text"></p>
+          <div class="thanks__actions">
+            <button type="button" class="btn btn--gold" data-action="add-calendar" id="thanks-calendar" hidden>Tambah ke kalender</button>
+            <button type="button" class="btn btn--ghost" id="thanks-edit" hidden>Ubah konfirmasi</button>
+          </div>
+          <p class="thanks__fix">
+            Ada pertanyaan lain? Hubungi <span data-config="contactName">Admin</span>
+            <a data-config-href="contactWa" href="#" target="_blank" rel="noopener">lewat WhatsApp</a>.
+          </p>
+        </div>
+
+        <div class="thanks" id="rsvp-closed" hidden>
+          <h3 class="thanks__title">Konfirmasi sudah ditutup</h3>
+          <p class="thanks__text">
+            Batas waktu konfirmasi sudah lewat. Kalau kamu masih ingin datang, hubungi
+            <span data-config="contactName">Admin</span> dulu, ya.
+          </p>
+          <a class="btn btn--gold" data-config-href="contactWa" href="#" target="_blank" rel="noopener">Chat di WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="footer">
+    <div class="wrap wrap--narrow">
+      <p class="footer__closing">
+        Selamat Natal. Kiranya terang yang lahir di Betlehem menemani setiap langkahmu, di kampus dan di mana pun kamu berada.
+      </p>
+      <p class="footer__contact">Ada pertanyaan? <span data-config="contactName">Admin</span> siap membantu.</p>
+      <a class="btn btn--ghost" data-config-href="contactWa" href="#" target="_blank" rel="noopener">Chat di WhatsApp</a>
+      <p class="footer__small">Campus Connection Cell BUMI<br>GKPB Fajar Pengharapan</p>
+    </div>
+  </footer>
+</body>
+</html>
