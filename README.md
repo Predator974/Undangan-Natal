@@ -62,9 +62,9 @@ Cukup timpa file dengan nama yang sama; layout tidak berubah.
 1. Upload folder ini ke repository GitHub, lalu di [vercel.com](https://vercel.com) pilih
    **Add New → Project** dan impor repository tersebut. Framework preset: **Other**, tanpa build command.
    Alternatif tanpa GitHub: `npm i -g vercel`, lalu jalankan `vercel --prod` di folder ini.
-2. Setelah dapat domain (misalnya `undangan-natal-ccc.vercel.app`), ganti semua
-   `GANTI-DOMAIN.vercel.app` di `index.html` (tag `og:url`, `og:image`, `twitter:image`)
-   lalu deploy ulang. WhatsApp hanya menampilkan gambar pratinjau dari URL lengkap.
+2. Domain saat ini: `undangan-natal-zeta.vercel.app`. Jika domain berubah, ganti URL di tag
+   `og:url`, `og:image`, dan `twitter:image` di `index.html`, lalu push. WhatsApp hanya
+   menampilkan gambar pratinjau dari URL lengkap.
 
 WhatsApp menyimpan pratinjau link cukup lama. Sebaiknya pastikan gambar dan judul sudah final
 sebelum link pertama kali dibagikan ke grup.
