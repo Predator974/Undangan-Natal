@@ -1,6 +1,6 @@
 /* =========================================================
    CONFIG — ubah semua data acara di sini saja.
-   Bagian bertanda [GANTI] wajib diisi sebelum dibagikan.
+   Setelah diubah, commit dan push; Vercel deploy ulang otomatis.
    ========================================================= */
 const CONFIG = {
   // Nama acara (dipakai di file kalender)
@@ -38,8 +38,8 @@ const CONFIG = {
   contactName: "Admin",
   contactWhatsApp: "6289526266738",
 
-  // [GANTI] URL web app Google Apps Script (lihat README.md). Berakhiran /exec
-  appsScriptUrl: "",
+  // URL web app Google Apps Script (lihat README.md). Berakhiran /exec
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbzkfsJ-JGepaxmGvC8WldMEPIzgeJla16oZWBYQhokFdSutxa9BOnmIZLwr_2vMcSk/exec",
 };
 
 /* ========================================================= */
